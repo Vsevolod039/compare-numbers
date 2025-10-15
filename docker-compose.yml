@@ -1,0 +1,40 @@
+services:
+  worker1:
+    build: .
+    command: python -m worker call tasks.mpc:compare
+    environment:
+      # communicator
+      - RENDEZVOUS=env://
+      - MASTER_ADDR=worker1
+      - MASTER_PORT=29500
+      - WORLD_SIZE=3
+      - RANK=0
+      # logging
+      - LOGLEVEL=INFO
+      - PYTHONUNBUFFERED=1
+  worker2:
+    build: .
+    command: python -m worker call tasks.mpc:compare
+    environment:
+      # communicator
+      - RENDEZVOUS=env://
+      - MASTER_ADDR=worker1
+      - MASTER_PORT=29500
+      - WORLD_SIZE=3
+      - RANK=1
+      # logging
+      - LOGLEVEL=INFO
+      - PYTHONUNBUFFERED=1
+  ttp:
+    build: .
+    command: python -m worker call tasks.mpc:compare
+    environment:
+      # communicator
+      - RENDEZVOUS=env://
+      - MASTER_ADDR=worker1
+      - MASTER_PORT=29500
+      - WORLD_SIZE=3
+      - RANK=2
+      # logging
+      - LOGLEVEL=INFO
+      - PYTHONUNBUFFERED=1
